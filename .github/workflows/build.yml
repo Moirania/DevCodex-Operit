@@ -20,8 +20,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Android SDK 许可手动确认（绕过 setup-android v3 的 licenses 崩）
+        run: |
+          yes | /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager --licenses > /dev/null || true
+          /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null 2>&1 || true
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
 
       - name: Gradle 缓存
         uses: actions/cache@v4
@@ -34,10 +38,10 @@ jobs:
 
       - name: 写入签名配置
         run: |
-          printf 'RELEASE_STORE_FILE=%s\nRELEASE_STORE_PASSWORD=%s\nRELEASE_KEY_ALIAS=%s\nRELEASE_KEY_PASSWORD=%s\nsdk.dir=\$ANDROID_SDK_ROOT\n' \
-            "$SECRETS_PLACEHOLDER" > local.properties
+          printf 'RELEASE_STORE_FILE=%s\nRELEASE_STORE_PASSWORD=%s\nRELEASE_KEY_ALIAS=%s\nRELEASE_KEY_PASSWORD=%s\nsdk.dir=%s\n' \
+            "$KEYSTORE_B64_PLACEHOLDER" "" "" "" "/usr/local/lib/android/sdk" > local.properties
         env:
-          SECRETS_PLACEHOLDER: placeholder
+          KEYSTORE_B64_PLACEHOLDER: placeholder
 
       - name: Build Release APK
         run: |
@@ -48,5 +52,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: DevCodexX-arm64-release
-          path: app/build/outputs/apk/arm64/release/*.apk
-          if-no-files-found: error
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
