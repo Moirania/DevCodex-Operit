@@ -7,6 +7,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_NDK_VERSION: "27.0.12077973"
+      RUST_VERSION: "1.88.0"
+      MANUAL_DEPS_DIR: ${{ runner.temp }}/manual-deps
     steps:
       - name: Checkout (含子模块)
         uses: actions/checkout@v4
@@ -20,12 +24,88 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Android SDK 许可手动确认（绕过 setup-android v3 的 licenses 崩）
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Android SDK 许可（v3 偶发 licenses 崩，前置 yes 兜底）
+        run: yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore full Android dependency cache
+        id: cache-full-deps
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/manual-deps
+          key: operit-full-deps-v1
+
+      - name: Download full Android dependencies (gdown Drive)
+        if: steps.cache-full-deps.outputs.cache-hit != 'true'
+        run: bash ci/script/download_android_dependencies.sh full "$MANUAL_DEPS_DIR"
+
+      - name: Prepare full Android dependencies
         run: |
-          yes | /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager --licenses > /dev/null || true
-          /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager "platforms;android-36" "build-tools;36.0.0" > /dev/null 2>&1 || true
-          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> $GITHUB_ENV
-          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          python3 ci/script/prepare_android_dependencies.py \
+            --profile full \
+            --archives "$MANUAL_DEPS_DIR" \
+            --repository "$GITHUB_WORKSPACE"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ env.RUST_VERSION }}
+          targets: aarch64-linux-android
+
+      - name: Restore native ripgrep cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tools/native_ripgrep/target
+          key: native-ripgrep-arm64-rust-${{ env.RUST_VERSION }}-${{ hashFiles('tools/native_ripgrep/Cargo.toml', 'tools/native_ripgrep/Cargo.lock') }}
+
+      - name: Build native ripgrep
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android-link"
+          rustup target add --toolchain "$RUST_VERSION" aarch64-linux-android || true
+          cargo "+$RUST_VERSION" build \
+            --manifest-path tools/native_ripgrep/Cargo.toml \
+            --release \
+            --target aarch64-linux-android \
+            --locked
+          install -Dm755 \
+            tools/native_ripgrep/target/aarch64-linux-android/release/liboperit_ripgrep.so \
+            app/src/main/jniLibs/arm64-v8a/liboperit_ripgrep.so
+          test -s app/src/main/jniLibs/arm64-v8a/liboperit_ripgrep.so
+
+      - name: Install JavaScript dependencies for Android assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm --prefix web-chat ci --no-audit --no-fund
+          npm --prefix annual-report ci --no-audit --no-fund
+
+      - name: Build WebChat + annual report + ToolPkg assets
+        run: |
+          set -euo pipefail
+          npm run build:webchat
+          npm run build:annualreport
+          npm run build:examples:github
+          python3 tools/example_packages/sync_example_packages.py --no-hot-reload
+
+      - name: Configure secret-free Android build
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - name: Gradle 缓存
         uses: actions/cache@v4
@@ -36,14 +116,7 @@ jobs:
           key: gradle-${{ hashFiles('**/*.gradle.kts') }}
           restore-keys: gradle-
 
-      - name: 写入签名配置
-        run: |
-          printf 'RELEASE_STORE_FILE=%s\nRELEASE_STORE_PASSWORD=%s\nRELEASE_KEY_ALIAS=%s\nRELEASE_KEY_PASSWORD=%s\nsdk.dir=%s\n' \
-            "$KEYSTORE_B64_PLACEHOLDER" "" "" "" "/usr/local/lib/android/sdk" > local.properties
-        env:
-          KEYSTORE_B64_PLACEHOLDER: placeholder
-
-      - name: Build Release APK
+      - name: Build Release APK（未签名——secret-free 路线）
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx4g"
@@ -51,6 +124,6 @@ jobs:
       - name: 上传 APK 产物
         uses: actions/upload-artifact@v4
         with:
-          name: DevCodexX-arm64-release
+          name: DevCodexX-arm64-apk
           path: app/build/outputs/apk/**/*.apk
-          if-no-files-found: warn
+          if-no-files-found: error
