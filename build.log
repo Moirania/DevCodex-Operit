@@ -1,0 +1,229 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+
+> Configure project :app
+WARNING: BuildType(clone): resValue 'string/app_name' value is being replaced.
+
+> Task :dragonbones:preBuild UP-TO-DATE
+> Task :terminal:preBuild UP-TO-DATE
+> Task :terminal:preReleaseBuild UP-TO-DATE
+> Task :mmd:preBuild UP-TO-DATE
+> Task :mnn:preBuild UP-TO-DATE
+> Task :quickjs:preBuild UP-TO-DATE
+> Task :showerclient:preBuild UP-TO-DATE
+> Task :fbx:preBuild UP-TO-DATE
+> Task :llama:preBuild UP-TO-DATE
+> Task :dragonbones:preReleaseBuild UP-TO-DATE
+> Task :mmd:preReleaseBuild UP-TO-DATE
+> Task :llama:preReleaseBuild UP-TO-DATE
+> Task :fbx:preReleaseBuild UP-TO-DATE
+> Task :showerclient:preReleaseBuild UP-TO-DATE
+> Task :quickjs:preReleaseBuild UP-TO-DATE
+> Task :mnn:preReleaseBuild UP-TO-DATE
+> Task :showerclient:mergeReleaseJniLibFolders
+> Task :showerclient:mergeReleaseNativeLibs NO-SOURCE
+> Task :showerclient:copyReleaseJniLibsProjectOnly
+> Task :showerclient:prepareReleaseArtProfile
+> Task :showerclient:compileReleaseAidl NO-SOURCE
+> Task :showerclient:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :showerclient:generateReleaseResValues
+> Task :showerclient:generateReleaseResources
+> Task :showerclient:packageReleaseResources
+> Task :showerclient:processReleaseNavigationResources
+
+> Task :quickjs:configureCMakeRelWithDebInfo[arm64-v8a]
+[CXX5304] This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+[CXX5304] This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+
+> Task :showerclient:javaPreCompileRelease
+> Task :showerclient:writeReleaseAarMetadata
+> Task :showerclient:extractDeepLinksRelease
+> Task :showerclient:parseReleaseLocalResources
+
+> Task :showerclient:processReleaseManifest
+package="com.ai.assistance.showerclient" found in source AndroidManifest.xml: /home/z/my-project/DevCodex-Operit/showerclient/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.ai.assistance.showerclient" from the source AndroidManifest.xml: /home/z/my-project/DevCodex-Operit/showerclient/src/main/AndroidManifest.xml.
+
+> Task :showerclient:compileReleaseLibraryResources
+> Task :showerclient:mergeReleaseShaders
+> Task :showerclient:compileReleaseShaders NO-SOURCE
+> Task :showerclient:generateReleaseAssets UP-TO-DATE
+> Task :showerclient:mergeReleaseAssets
+> Task :showerclient:extractProguardFiles
+> Task :showerclient:generateReleaseRFile
+> Task :showerclient:prepareLintJarForPublish
+> Task :terminal:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :app:objectboxPrepareBuild
+> Task :terminal:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :terminal:mergeReleaseJniLibFolders
+> Task :terminal:mergeReleaseNativeLibs
+> Task :terminal:prepareReleaseArtProfile
+> Task :terminal:copyReleaseJniLibsProjectOnly
+> Task :dragonbones:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :fbx:configureCMakeRelWithDebInfo[arm64-v8a]
+
+> Task :llama:configureCMakeRelWithDebInfo[arm64-v8a]
+C/C++: CMAKE_BUILD_TYPE=RelWithDebInfo
+C/C++: fatal: Needed a single revision
+C/C++: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+C/C++: Use '--' to separate paths from revisions, like this:
+C/C++: 'git <command> [<revision>...] -- [<file>...]'
+
+> Task :mmd:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :mnn:configureCMakeRelWithDebInfo[arm64-v8a]
+> Task :terminal:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :terminal:generateReleaseResValues FROM-CACHE
+> Task :terminal:generateReleaseResources
+> Task :terminal:packageReleaseResources
+
+> Task :dragonbones:buildCMakeRelWithDebInfo[arm64-v8a]
+C/C++: ninja: Entering directory `/home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/RelWithDebInfo/4c126p6p/arm64-v8a'
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/cpp/JniBridge.cpp:3:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/DragonBonesHeaders.h:75:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/parser/JSONDataParser.h:5:
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/3rdParty/rapidjson/document.h:102:19: warning: 'iterator<std::random_access_iterator_tag, rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' is deprecated [-Wdeprecated-declarations]
+C/C++:   102 |     : public std::iterator<std::random_access_iterator_tag
+C/C++:       |                   ^
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/3rdParty/rapidjson/document.h:548:22: note: in instantiation of template class 'rapidjson::GenericMemberIterator<false, rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>' requested here
+C/C++:   548 |     typedef typename GenericMemberIterator<false,Encoding,Allocator>::Iterator MemberIterator;  //!< Member iterator for iterating in object.
+C/C++:       |                      ^
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/parser/JSONDataParser.h:28:20: note: in instantiation of template class 'rapidjson::GenericValue<rapidjson::UTF8<>>' requested here
+C/C++:    28 |         if (rawData.HasMember(key))
+C/C++:       |                    ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__iterator/iterator.h:23:29: note: 'iterator<std::random_access_iterator_tag, rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' has been explicitly marked deprecated here
+C/C++:    23 | struct _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 iterator {
+C/C++:       |                             ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:942:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   942 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:915:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   915 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/cpp/JniBridge.cpp:3:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/DragonBonesHeaders.h:75:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/parser/JSONDataParser.h:5:
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/3rdParty/rapidjson/document.h:110:18: warning: 'iterator<std::random_access_iterator_tag, rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' is deprecated [-Wdeprecated-declarations]
+C/C++:   110 |     typedef std::iterator<std::random_access_iterator_tag,ValueType> BaseType;
+C/C++:       |                  ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__iterator/iterator.h:23:29: note: 'iterator<std::random_access_iterator_tag, rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' has been explicitly marked deprecated here
+C/C++:    23 | struct _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 iterator {
+C/C++:       |                             ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:942:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   942 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:915:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   915 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/cpp/JniBridge.cpp:3:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/DragonBonesHeaders.h:75:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/parser/JSONDataParser.h:5:
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/3rdParty/rapidjson/document.h:102:19: warning: 'iterator<std::random_access_iterator_tag, const rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' is deprecated [-Wdeprecated-declarations]
+C/C++:   102 |     : public std::iterator<std::random_access_iterator_tag
+C/C++:       |                   ^
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/3rdParty/rapidjson/document.h:549:22: note: in instantiation of template class 'rapidjson::GenericMemberIterator<true, rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>' requested here
+C/C++:   549 |     typedef typename GenericMemberIterator<true,Encoding,Allocator>::Iterator ConstMemberIterator;  //!< Constant member iterator for iterating in object.
+C/C++:       |                      ^
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/parser/JSONDataParser.h:28:20: note: in instantiation of template class 'rapidjson::GenericValue<rapidjson::UTF8<>>' requested here
+C/C++:    28 |         if (rawData.HasMember(key))
+C/C++:       |                    ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__iterator/iterator.h:23:29: note: 'iterator<std::random_access_iterator_tag, const rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' has been explicitly marked deprecated here
+C/C++:    23 | struct _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 iterator {
+C/C++:       |                             ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:942:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   942 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:915:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   915 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/cpp/JniBridge.cpp:3:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/DragonBonesHeaders.h:75:
+C/C++: In file included from /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/DragonBones/src/dragonBones/parser/JSONDataParser.h:5:
+C/C++: /home/z/my-project/DevCodex-Operit/avator/dragonbones/.cxx/operit_deps/dragonbones_cpp-f696143045e07b7c4c4590bdd95534e9e8074b37-src/3rdParty/rapidjson/document.h:110:18: warning: 'iterator<std::random_access_iterator_tag, const rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' is deprecated [-Wdeprecated-declarations]
+C/C++:   110 |     typedef std::iterator<std::random_access_iterator_tag,ValueType> BaseType;
+C/C++:       |                  ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__iterator/iterator.h:23:29: note: 'iterator<std::random_access_iterator_tag, const rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' has been explicitly marked deprecated here
+C/C++:    23 | struct _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 iterator {
+C/C++:       |                             ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:942:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   942 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:915:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   915 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 4 warnings generated.
+
+> Task :terminal:processReleaseNavigationResources
+> Task :terminal:compileReleaseAidl
+> Task :terminal:parseReleaseLocalResources
+> Task :terminal:javaPreCompileRelease FROM-CACHE
+> Task :showerclient:compileReleaseKotlin
+> Task :terminal:extractDeepLinksRelease FROM-CACHE
+> Task :terminal:writeReleaseAarMetadata
+> Task :terminal:mergeReleaseShaders
+> Task :terminal:compileReleaseShaders NO-SOURCE
+> Task :terminal:generateReleaseAssets UP-TO-DATE
+> Task :app:syncSttModelAssets
+
+> Task :terminal:processReleaseManifest
+package="com.ai.assistance.operit.terminal" found in source AndroidManifest.xml: /home/z/my-project/DevCodex-Operit/terminal/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.ai.assistance.operit.terminal" from the source AndroidManifest.xml: /home/z/my-project/DevCodex-Operit/terminal/src/main/AndroidManifest.xml.
+
+> Task :terminal:generateReleaseRFile
+> Task :app:syncSttModelAssets FAILED
+
+> Task :llama:configureCMakeRelWithDebInfo[arm64-v8a]
+C/C++: CMake Warning at .cxx/operit_deps/llama_cpp-720d7fa4097f76e5d0eade5a92c1df87c1faf9d9-src/common/CMakeLists.txt:33 (message):
+C/C++:   Git repository not found; to enable automatic generation of build info,
+C/C++:   make sure Git is installed and the project is a Git repository.
+C/C++: CMake Warning at .cxx/operit_deps/llama_cpp-720d7fa4097f76e5d0eade5a92c1df87c1faf9d9-src/vendor/cpp-httplib/CMakeLists.txt:152 (message):
+C/C++:   OpenSSL not found, HTTPS support disabled
+
+> Task :terminal:compileReleaseLibraryResources
+> Task :terminal:mergeReleaseAssets
+> Task :quickjs:buildCMakeRelWithDebInfo[arm64-v8a]
+> Task :fbx:buildCMakeRelWithDebInfo[arm64-v8a]
+
+> Task :mmd:configureCMakeRelWithDebInfo[arm64-v8a]
+C/C++: BSD?
+C/C++: OPENGL NOT FOUND
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=d3324917-4296-440f-b280-317e29f0dfa2, currentDir=/home/z/my-project/DevCodex-Operit}
+Attempting to read last messages from the daemon log...
+Daemon pid: 1526
+  log file: /home/z/.gradle/daemon/8.14.3/daemon-1526.out.log
+----- Last 20 lines from daemon log file - daemon-1526.out.log -----
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__iterator/iterator.h:23:29: note: 'iterator<std::random_access_iterator_tag, const rapidjson::GenericMember<rapidjson::UTF8<>, rapidjson::MemoryPoolAllocator<>>>' has been explicitly marked deprecated here
+C/C++:    23 | struct _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 iterator {
+C/C++:       |                             ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:942:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   942 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /home/z/tools/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:915:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   915 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 4 warnings generated.
+package="com.ai.assistance.operit.terminal" found in source AndroidManifest.xml: /home/z/my-project/DevCodex-Operit/terminal/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.ai.assistance.operit.terminal" from the source AndroidManifest.xml: /home/z/my-project/DevCodex-Operit/terminal/src/main/AndroidManifest.xml.
+C/C++: CMake Warning at .cxx/operit_deps/llama_cpp-720d7fa4097f76e5d0eade5a92c1df87c1faf9d9-src/common/CMakeLists.txt:33 (message):
+C/C++:   Git repository not found; to enable automatic generation of build info,
+C/C++:   make sure Git is installed and the project is a Git repository.
+C/C++: CMake Warning at .cxx/operit_deps/llama_cpp-720d7fa4097f76e5d0eade5a92c1df87c1faf9d9-src/vendor/cpp-httplib/CMakeLists.txt:152 (message):
+C/C++:   OpenSSL not found, HTTPS support disabled
+C/C++: BSD?
+C/C++: OPENGL NOT FOUND----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
