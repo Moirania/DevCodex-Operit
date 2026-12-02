@@ -4,13 +4,20 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+env:
+  JAVA_VERSION: '21'
+  NODE_VERSION: '22'
+  ANDROID_BUILD_TOOLS_VERSION: '35.0.0'
+  ANDROID_NDK_VERSION: '25.1.8937393'
+  ANDROID_CMAKE_VERSION: '3.22.1'
+  ANDROID_API_LEVEL: '26'
+  RUST_VERSION: '1.88.0'
+  MANUAL_DEPS_DIR: manual-deps
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      ANDROID_NDK_VERSION: "27.0.12077973"
-      RUST_VERSION: "1.88.0"
-      MANUAL_DEPS_DIR: ${{ runner.temp }}/manual-deps
+    timeout-minutes: 120
     steps:
       - name: Checkout (含子模块)
         uses: actions/checkout@v4
@@ -25,10 +32,21 @@ jobs:
           java-version: '21'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
-      - name: Android SDK 许可（v3 偶发 licenses 崩，前置 yes 兜底）
-        run: yes | sdkmanager --licenses > /dev/null || true
+      - name: Install required Android toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-34" \
+            "platforms;android-36" \
+            "build-tools;35.0.0" \
+            "ndk;25.1.8937393" \
+            "cmake;3.22.1"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -39,7 +57,7 @@ jobs:
         id: cache-full-deps
         uses: actions/cache@v4
         with:
-          path: ${{ runner.temp }}/manual-deps
+          path: manual-deps
           key: operit-full-deps-v1
 
       - name: Download full Android dependencies (gdown Drive)
@@ -54,10 +72,11 @@ jobs:
             --repository "$GITHUB_WORKSPACE"
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: ${{ env.RUST_VERSION }}
-          targets: aarch64-linux-android
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.88.0 --profile minimal
+          rustup target add --toolchain 1.88.0 aarch64-linux-android
 
       - name: Restore native ripgrep cache
         uses: actions/cache@v4
@@ -66,16 +85,15 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             tools/native_ripgrep/target
-          key: native-ripgrep-arm64-rust-${{ env.RUST_VERSION }}-${{ hashFiles('tools/native_ripgrep/Cargo.toml', 'tools/native_ripgrep/Cargo.lock') }}
+          key: native-ripgrep-arm64-rust-1.88.0
 
       - name: Build native ripgrep
         shell: bash
         run: |
           set -euo pipefail
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
-          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android-link"
-          rustup target add --toolchain "$RUST_VERSION" aarch64-linux-android || true
-          cargo "+$RUST_VERSION" build \
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/25.1.8937393"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang"
+          cargo "+1.88.0" build \
             --manifest-path tools/native_ripgrep/Cargo.toml \
             --release \
             --target aarch64-linux-android \
@@ -113,10 +131,10 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('**/*.gradle.kts') }}
-          restore-keys: gradle-
+          key: gradle-cache-v2
+          restore-keys: gradle-cache-
 
-      - name: Build Release APK（未签名——secret-free 路线）
+      - name: Build Release APK（未签名）
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx4g"
