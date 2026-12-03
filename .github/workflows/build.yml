@@ -60,9 +60,24 @@ jobs:
           path: manual-deps
           key: operit-full-deps-v1
 
-      - name: Download full Android dependencies (gdown Drive)
+      - name: Download full Android dependencies (gdown Drive, 带重试)
         if: steps.cache-full-deps.outputs.cache-hit != 'true'
-        run: bash ci/script/download_android_dependencies.sh full "$MANUAL_DEPS_DIR"
+        run: |
+          for i in 1 2 3; do
+            if bash ci/script/download_android_dependencies.sh full "$MANUAL_DEPS_DIR"; then
+              echo "下载成功（第 $i 次尝试）"; break
+            fi
+            echo "第 $i 次失败（多为 Drive 日配额），600s 后重试"
+            [ "$i" = "3" ] && exit 1
+            sleep 600
+          done
+
+      - name: Save full Android dependency cache（下载成功即刻存，不等 run 终态）
+        if: steps.cache-full-deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: manual-deps
+          key: operit-full-deps-v1
 
       - name: Prepare full Android dependencies
         run: |
