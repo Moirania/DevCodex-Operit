@@ -144,11 +144,11 @@ jobs:
           KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          echo "$KEYSTORE_B64" | base64 -d > devcodex-release.keystore
-          test -s devcodex-release.keystore
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/devcodex-release.keystore"
+          test -s "$RUNNER_TEMP/devcodex-release.keystore"
           cat > local.properties <<PROPS
           sdk.dir=$ANDROID_HOME
-          RELEASE_STORE_FILE=devcodex-release.keystore
+          RELEASE_STORE_FILE=$RUNNER_TEMP/devcodex-release.keystore
           RELEASE_STORE_PASSWORD=$KS_PASS
           RELEASE_KEY_ALIAS=$KS_ALIAS
           RELEASE_KEY_PASSWORD=$KEY_PASS
