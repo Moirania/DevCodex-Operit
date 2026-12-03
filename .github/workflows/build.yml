@@ -120,11 +120,25 @@ jobs:
           npm run build:examples:github
           python3 tools/example_packages/sync_example_packages.py --no-hot-reload
 
-      - name: Configure secret-free Android build
+      - name: Configure signed Android build（keystore 经 Secrets 注入）
         shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "$KEYSTORE_B64" | base64 -d > devcodex-release.keystore
+          test -s devcodex-release.keystore
+          cat > local.properties <<PROPS
+          sdk.dir=$ANDROID_HOME
+          RELEASE_STORE_FILE=devcodex-release.keystore
+          RELEASE_STORE_PASSWORD=$KS_PASS
+          RELEASE_KEY_ALIAS=$KS_ALIAS
+          RELEASE_KEY_PASSWORD=$KEY_PASS
+          PROPS
+          cat local.properties | sed 's/PASSWORD=.*/PASSWORD=***/'
 
       - name: Gradle 缓存
         uses: actions/cache@v4
@@ -135,10 +149,10 @@ jobs:
           key: gradle-cache-v2
           restore-keys: gradle-cache-
 
-      - name: Build Release APK（未签名）
+      - name: Build Release APK（签名；排除 key-rotation 附属任务）
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx4g"
+          ./gradlew assembleRelease -x signRotatedReleaseApk --no-daemon -Dorg.gradle.jvmargs="-Xmx4g"
 
       - name: 上传 APK 产物
         uses: actions/upload-artifact@v4
