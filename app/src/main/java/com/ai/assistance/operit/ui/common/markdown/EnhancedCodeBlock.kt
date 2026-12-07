@@ -104,8 +104,15 @@ fun EnhancedCodeBlock(code: String, language: String = "", modifier: Modifier = 
     val handleToggleHtml: () -> Unit = { showRenderedHtml = !showRenderedHtml }
 
     // 暗色代码块背景颜色
-    val codeBlockBackground = Color(0xFF1E1E1E) // VS Code 暗色主题背景色
-    val toolbarBackground = Color(0xFF252526) // 比背景稍亮一点的颜色
+    // DevCodex X：代码块背景跟随全局代码主题
+    val codeBlockBackground = CodexCodeThemes.darkPalette(codexCodeTheme).background
+    // DevCodex X：工具栏比代码背景稍亮
+    val toolbarBackground =
+        androidx.compose.ui.graphics.lerp(
+            CodexCodeThemes.darkPalette(codexCodeTheme).background,
+            Color.White,
+            0.06f,
+        )
 
     // 直接从 `code` prop 派生行列表。
     // 这种方法比使用 LaunchedEffect 和 mutableStateListOf 更稳定，
@@ -120,7 +127,7 @@ fun EnhancedCodeBlock(code: String, language: String = "", modifier: Modifier = 
                 emptyList()
             } else {
                 codeLines.map { line ->
-                    val cacheKey = "$language:$line"
+                    val cacheKey = "$codexCodeTheme:$language:$line"
                     lineCache[cacheKey] ?: highlightSyntaxLine(line, language).also {
                         lineCache[cacheKey] = it
                     }
@@ -744,16 +751,16 @@ fun HtmlPreviewRenderer(code: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** 处理单行代码的语法高亮 */
+/** 处理单行代码的语法高亮（DevCodex X：配色跟随全局代码主题） */
 private fun highlightSyntaxLine(line: String, language: String): AnnotatedString {
-    // 夜间模式语法高亮颜色
-    val keywordColor = Color(0xFF569CD6) // 蓝色 - 关键字
-    val stringColor = Color(0xFFCE9178) // 橙红色 - 字符串
-    val commentColor = Color(0xFF6A9955) // 绿色 - 注释
-    val numberColor = Color(0xFFB5CEA8) // 淡绿色 - 数字
-    val typeColor = Color(0xFF4EC9B0) // 青色 - 类型
-    val functionColor = Color(0xFFDCDCAA) // 黄色 - 函数
-    val textColor = Color(0xFFD4D4D4) // 浅灰色 - 普通文本
+    val palette = CodexCodeThemes.darkPalette(codexCodeTheme)
+    val keywordColor = palette.keyword
+    val stringColor = palette.string
+    val commentColor = palette.comment
+    val numberColor = palette.number
+    val typeColor = palette.type
+    val functionColor = palette.function
+    val textColor = palette.text
 
     return buildAnnotatedString {
         when (language.lowercase()) {

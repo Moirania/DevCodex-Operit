@@ -62,7 +62,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-private const val GITHUB_PROJECT_URL = "https://github.com/AAswordman/Operit"
+private const val GITHUB_PROJECT_URL = "https://github.com/Moirania/DevCodex-Operit"
 
 private enum class PatchUpdatePhase {
     DOWNLOADING_META,

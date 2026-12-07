@@ -1483,6 +1483,10 @@ private fun getProviderSelectionGroups(context: android.content.Context): List<P
     val dedicatedBuiltInProviders =
         ApiProviderType.values()
             .filter { provider -> provider !in genericProviderSet }
+            // DevCodex X：本地推理引擎（MNN/llama.cpp）已移除 native 支持，从预设列表隐藏
+            .filter { provider ->
+                provider != ApiProviderType.MNN && provider != ApiProviderType.LLAMA_CPP
+            }
             .map { provider ->
                 ProviderSelectionOption(
                     id = provider.name,

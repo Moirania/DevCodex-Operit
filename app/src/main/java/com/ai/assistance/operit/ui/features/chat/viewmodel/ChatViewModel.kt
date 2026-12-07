@@ -446,7 +446,8 @@ class ChatViewModel(private val context: Context) : ViewModel() {
                     ) &&
                     !ApiKeyFormatValidator.hasUsableKey(config)
             }.collect { shouldShow ->
-                _shouldShowConfigDialog.value = shouldShow
+                // DevCodex X：不强制弹 API 配置——用户可先进入聊天，需要时再去设置页填写
+                _shouldShowConfigDialog.value = false
             }
         }
     }

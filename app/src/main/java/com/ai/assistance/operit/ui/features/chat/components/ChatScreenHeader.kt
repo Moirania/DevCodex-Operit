@@ -145,7 +145,7 @@ fun ChatScreenHeader(
                             .fillMaxWidth()
                             .background(
                                     if (chatHeaderTransparent) Color.Transparent
-                                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f)
+                                    else Color.Transparent // DevCodex X：顶栏融入聊天背景，去除突兀色块
                             )
                             .padding(horizontal = 16.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,

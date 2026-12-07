@@ -583,13 +583,13 @@
     <string name="termux_setup_guide">Termux 设置向导</string>
     
     <!-- About Screen -->
-    <string name="about_title">关于 Operit AI</string>
+    <string name="about_title">关于 DevCodex X</string>
     <string name="about_version">版本: %1$s</string>
-    <string name="about_description">Operit AI是一个智能助手应用，能够帮助用户更高效地使用设备，提供界面分析、聊天对话等功能。</string>
-    <string name="about_developer">开发者: &lt;a href="https://github.com/AAswordman"&gt;AAswordman&lt;/a&gt;</string>
-    <string name="about_contact">联系我们: aaswordsman@foxmail.com</string>
-    <string name="about_website">&lt;a href="https://github.com/AAswordman/Operit"&gt;GitHub: https://github.com/AAswordman/Operit&lt;/a&gt;</string>
-    <string name="about_copyright">© 2025 - 2026 Operit. 保留所有权利。</string>
+    <string name="about_description">DevCodex X 是基于 Operit 开源框架打造的智能助手应用，能够帮助用户更高效地使用设备，提供界面分析、聊天对话等功能。</string>
+    <string name="about_developer">开发者: &lt;a href="https://github.com/Moirania"&gt;Moirania&lt;/a&gt;（基于 &lt;a href="https://github.com/AAswordman/Operit"&gt;AAswordman/Operit&lt;/a&gt;）</string>
+    <string name="about_contact">项目仓库: &lt;a href="https://github.com/Moirania/DevCodex-Operit"&gt;Moirania/DevCodex-Operit&lt;/a&gt;</string>
+    <string name="about_website">&lt;a href="https://github.com/Moirania/DevCodex-Operit"&gt;GitHub: https://github.com/Moirania/DevCodex-Operit&lt;/a&gt;</string>
+    <string name="about_copyright">© 2026 Moirania / DevCodex X · 基于 Operit 开源项目</string>
     <string name="star_on_github">在 GitHub 点个 Star</string>
     <string name="update_log">更新日志</string>
     <string name="app_logo_description">应用图标</string>

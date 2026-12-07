@@ -331,48 +331,10 @@ val actualViewModel: ChatViewModel = viewModel ?: viewModel { ChatViewModel(cont
     val isWorkspaceOpen by actualViewModel.isWorkspaceOpen.collectAsState()
     val isWorkspacePreparing by actualViewModel.isWorkspacePreparing.collectAsState()
 
-    // 添加模型建议对话框状态
-    var showModelSuggestionDialog by remember { mutableStateOf(false) }
-    
+    // DevCodex X：已移除"建议更换模型"打扰弹窗
+
     // 添加记忆文件夹选择对话框状态
     var showMemoryFolderDialog by remember { mutableStateOf(false) }
-
-    // 当模型名称加载后，检查是否为建议更换的模型
-    LaunchedEffect(modelName) {
-        if (modelName.isNotBlank() && modelName.contains("deepseek-r1-0528-qwen3-8b:free", ignoreCase = true)) {
-            showModelSuggestionDialog = true
-        }
-    }
-
-    // 模型建议对话框
-    if (showModelSuggestionDialog) {
-        AlertDialog(
-            onDismissRequest = { showModelSuggestionDialog = false },
-            title = { Text(stringResource(R.string.model_suggestion_title)) },
-            text = { Text(stringResource(R.string.model_suggestion_message)) },
-            confirmButton = {
-                Row {
-                    TextButton(onClick = {
-                        showModelSuggestionDialog = false
-                        // 如果用户已输入token，直接保存配置
-                        actualViewModel.updateApiKey("")
-                        actualViewModel.updateApiEndpoint(ApiPreferences.DEFAULT_API_ENDPOINT)
-                        actualViewModel.updateModelName(ApiPreferences.DEFAULT_MODEL_NAME)
-                        actualViewModel.updateApiProviderType(ApiProviderType.DEEPSEEK)
-                        actualViewModel.saveApiSettings()
-
-                    }) {
-                        Text(stringResource(R.string.change_model))
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showModelSuggestionDialog = false }) {
-                    Text(stringResource(R.string.ignore))
-                }
-            }
-        )
-    }
 
     SharedIncomingContentHandler(
         sharedFiles = sharedFiles,
@@ -700,6 +662,13 @@ val actualViewModel: ChatViewModel = viewModel ?: viewModel { ChatViewModel(cont
     DisposableEffect(Unit) {
         onDispose {
             // This is handled by the ViewModel
+        }
+    }
+
+    // DevCodex X：首次进入且没有任何会话时自动新建，用户可直接开聊
+    LaunchedEffect(chatHistories.size) {
+        if (chatHistories.isEmpty() && currentChatId.isNullOrBlank()) {
+            actualViewModel.createNewChat()
         }
     }
 
@@ -1798,12 +1767,10 @@ private fun ChatInputBottomBar(
     val sendMessage: () -> Unit = {
         coroutineScope.launch {
             if (currentChatId.isNullOrBlank()) {
-                Toast.makeText(
-                    context,
-                    context.getString(R.string.chat_please_create_new_chat),
-                    Toast.LENGTH_SHORT,
-                ).show()
-                return@launch
+                // DevCodex X：无会话时自动新建，不再弹"请新建对话"拒绝
+                actualViewModel.createNewChat()
+                val newChatId = actualViewModel.currentChatId.first { !it.isNullOrBlank() }
+                if (newChatId.isNullOrBlank()) return@launch
             }
 
             val submitDecision =

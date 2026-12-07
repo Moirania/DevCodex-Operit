@@ -487,7 +487,8 @@ android {
     packaging {
         
         jniLibs {
-            useLegacyPackaging = true
+            // DevCodex X：现代打包（so 直接从 APK mmap 加载，安装后不再解压双份占用；minSdk 26 全支持）
+            useLegacyPackaging = false
         }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"

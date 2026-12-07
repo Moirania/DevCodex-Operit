@@ -117,6 +117,9 @@ class OperitApplication : Application(), ImageLoaderFactory, WorkConfiguration.P
 
     override fun onCreate() {
         super.onCreate()
+        // DevCodex X：恢复代码块配色主题选择
+        com.ai.assistance.operit.ui.common.markdown.codexCodeTheme =
+            getSharedPreferences("codex_code_theme", 0).getString("theme", "github") ?: "github"
         val startTime = System.currentTimeMillis()
         appStartupTimeMs = startTime
         instance = this

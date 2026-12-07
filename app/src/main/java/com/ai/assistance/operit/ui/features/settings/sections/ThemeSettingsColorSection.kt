@@ -14,12 +14,27 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ai.assistance.operit.R
 import com.ai.assistance.operit.data.preferences.UserPreferencesManager
 import com.ai.assistance.operit.ui.features.settings.components.ColorSelectionItem
+import com.ai.assistance.operit.ui.theme.CodexThemePresets
+import com.ai.assistance.operit.ui.common.markdown.CodexCodeThemes
+import com.ai.assistance.operit.ui.common.markdown.codexCodeTheme
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import com.ai.assistance.operit.ui.features.settings.components.ThemeModeOption
 import com.ai.assistance.operit.ui.features.settings.screens.theme.ThemeEditorSession
 import com.ai.assistance.operit.ui.theme.getTextColorForBackground
@@ -585,6 +600,75 @@ internal fun ThemeSettingsColorCustomizationSection(
                 modifier = Modifier.padding(bottom = 8.dp),
             )
 
+            // DevCodex X：16 套预设主题一键应用（写入 custom color 管线）
+            Text(
+                text = "预设主题",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                CodexThemePresets.forEach { preset ->
+                    val selected =
+                        useCustomColorsInput &&
+                            primaryColorInput == preset.primaryArgb &&
+                            secondaryColorInput == preset.secondaryArgb
+                    Column(
+                        modifier =
+                            Modifier.width(64.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(
+                                    if (selected) MaterialTheme.colorScheme.primaryContainer
+                                    else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                                )
+                                .border(
+                                    width = if (selected) 2.dp else 0.dp,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    shape = RoundedCornerShape(10.dp),
+                                )
+                                .clickable {
+                                    editorSession.update { current ->
+                                        current
+                                            .withBoolean("use_custom_colors", true)
+                                            .withInt("custom_primary_color", preset.primaryArgb)
+                                            .withInt(
+                                                "custom_secondary_color",
+                                                preset.secondaryArgb,
+                                            )
+                                    }
+                                }
+                                .padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Box(
+                                modifier =
+                                    Modifier.size(20.dp)
+                                        .clip(CircleShape)
+                                        .background(preset.primaryColor)
+                            )
+                            Box(
+                                modifier =
+                                    Modifier.size(20.dp)
+                                        .clip(CircleShape)
+                                        .background(preset.secondaryColor)
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = preset.name,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -621,6 +705,69 @@ internal fun ThemeSettingsColorCustomizationSection(
 
             if (useCustomColorsInput) {
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
+                // DevCodex X：9 套代码块配色主题
+                val context = LocalContext.current
+                val codePrefs = remember { context.getSharedPreferences("codex_code_theme", 0) }
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                Text(
+                    text = "代码块配色",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                val previewPalette =
+                    if (isSystemInDarkTheme()) {
+                        CodexCodeThemes.darkPalette(codexCodeTheme)
+                    } else {
+                        CodexCodeThemes.lightPalette(codexCodeTheme)
+                    }
+                Column(
+                    modifier =
+                        Modifier.fillMaxWidth()
+                            .padding(vertical = 8.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(previewPalette.background)
+                            .padding(10.dp),
+                ) {
+                    Text(
+                        "fun bubble(msg: Message) {",
+                        fontFamily = FontFamily.Monospace,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = previewPalette.text,
+                    )
+                    Text(
+                        "    val color = Color(0xFF4285F4)",
+                        fontFamily = FontFamily.Monospace,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = previewPalette.string,
+                    )
+                    Text(
+                        "    // 主题注释色",
+                        fontFamily = FontFamily.Monospace,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = previewPalette.comment,
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    CodexCodeThemes.ids.forEach { id ->
+                        FilterChip(
+                            selected = codexCodeTheme == id,
+                            onClick = {
+                                codexCodeTheme = id
+                                codePrefs.edit().putString("theme", id).apply()
+                            },
+                            label = {
+                                Text(
+                                    CodexCodeThemes.labels[id] ?: id,
+                                    style = MaterialTheme.typography.labelSmall,
+                                )
+                            },
+                        )
+                    }
+                }
 
                 Text(
                     text = stringResource(id = R.string.theme_select_color),
