@@ -345,14 +345,16 @@ val syncSttModelAssets by tasks.registering {
 }
 
 val syncMainAssets by tasks.registering(Sync::class) {
-    description = "Assembles application assets with verified generated STT model files."
+    description = "Assembles application assets. DevCodex X: STT models are downloaded at runtime instead of bundled."
     group = "build setup"
-    dependsOn(syncSttModelAssets)
 
     from("src/main/assets") {
         exclude("models/**")
     }
-    from(generatedSttModelAssetsDir)
+    // DevCodex X：STT 模型不打包进 APK（省 ~140MB），仅打包下载清单供运行时下载
+    from(sttModelAssetsManifestFile) {
+        rename { "stt-model-assets.properties" }
+    }
     into(generatedMainAssetsDir)
 }
 

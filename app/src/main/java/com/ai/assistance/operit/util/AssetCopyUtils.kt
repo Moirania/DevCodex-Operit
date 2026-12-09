@@ -22,6 +22,13 @@ object AssetCopyUtils {
         outputFile: File,
         overwrite: Boolean = false
     ): File {
+        // DevCodex X：STT 模型改为运行时下载（不打包进 APK），直接返回下载目录内文件
+        if (assetPath.startsWith("models/") && SttModelDownloader.isRuntimeDownloadMode(context)) {
+            SttModelDownloader.ensureAllModels(context)
+            return SttModelDownloader.localModelFile(context, assetPath)
+                ?: throw IOException("STT model not available after download: $assetPath")
+        }
+
         if (outputFile.exists()) {
             if (!overwrite) {
                 return outputFile
@@ -50,6 +57,14 @@ object AssetCopyUtils {
         targetDir: File,
         overwrite: Boolean = false
     ): File {
+        // DevCodex X：STT 模型改为运行时下载（不打包进 APK）
+        if (assetDir.startsWith("models/") && SttModelDownloader.isRuntimeDownloadMode(context)) {
+            SttModelDownloader.ensureAllModels(context)
+            val dir = File(File(context.filesDir, SttModelDownloader.MODEL_ROOT_DIR), assetDir)
+            if (dir.isDirectory) return dir
+            throw IOException("STT model directory not available after download: $assetDir")
+        }
+
         if (!overwrite && targetDir.exists() && targetDir.list()?.isNotEmpty() == true) {
             AppLogger.d("AssetCopyUtils", "Assets already exist in cache: ${targetDir.absolutePath}")
             return targetDir
@@ -82,6 +97,14 @@ object AssetCopyUtils {
         targetDir: File,
         overwrite: Boolean = false
     ): File {
+        // DevCodex X：STT 模型改为运行时下载（不打包进 APK）
+        if (assetDir.startsWith("models/") && SttModelDownloader.isRuntimeDownloadMode(context)) {
+            SttModelDownloader.ensureAllModels(context)
+            val dir = File(File(context.filesDir, SttModelDownloader.MODEL_ROOT_DIR), assetDir)
+            if (dir.isDirectory) return dir
+            throw IOException("STT model directory not available after download: $assetDir")
+        }
+
         if (overwrite && targetDir.exists()) {
             targetDir.deleteRecursively()
         } else if (!overwrite && targetDir.exists() && targetDir.list()?.isNotEmpty() == true) {
